@@ -98,7 +98,11 @@ aside{display:grid;gap:10px;width:100%;max-width:420px}
 .intro video{width:100%;aspect-ratio:9/16;border-radius:20px;background:#0B0B0F;object-fit:cover;box-shadow:0 18px 40px -20px rgba(40,36,120,.5)}
 .intro h1{font-size:clamp(32px,4.6vw,46px)}
 .site{font:600 18px var(--body);color:var(--hot);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:640px){.intro{grid-template-columns:1fr}.intro video{max-width:280px;margin:0 auto}}
+.intro .vwrap{position:relative}
+.unmute[hidden]{display:none}
+.unmute{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);font:600 18px var(--body);color:#18181B;background:#FFFFFF;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+input::placeholder,textarea::placeholder{color:#71717A;opacity:1}
+@media (max-width:640px){.intro{grid-template-columns:1fr}.intro .vwrap{max-width:280px;margin:0 auto;width:100%}}
 
 .qcard{margin-top:18px;background:#0f1035;border:1px solid rgba(154,123,255,.45);border-radius:16px;padding:18px 22px}.qlab{font:600 14px var(--body);letter-spacing:.14em;color:#f0c56a;margin-bottom:8px}.qtext{font:italic 400 21px/1.4 Outfit,var(--body);color:#fff}.qtext .qm{font-weight:800;color:#9a7bff;font-size:30px;line-height:0;vertical-align:-9px}
 .tbar{display:grid;gap:10px;margin:4px 0 22px}.tbar input{width:100%;box-sizing:border-box}.tadd{display:flex;gap:10px}.tadd input{flex:1}.tadd .btn{padding:12px 22px}.mine{font:600 16px var(--body);border-radius:999px;padding:9px 16px;background:var(--accent);color:var(--accent-ink);border:0;cursor:pointer}
@@ -251,7 +255,7 @@ function show(){
   $("stepn").textContent=s.q?`QUESTION ${n} OF ${total}`:"";
   let h="";
   if(s.k==="intro"){
-    h=`<div class="covers"><figure><img src="/gtm-stack/top50-cover.jpg" alt="Top 50 B2B Tech Marketing Shapers: 2026 Growth Stack Benchmark"><figcaption>The Top 50 carousel</figcaption></figure><figure><img src="/gtm-stack/email/top50-slide.jpg" alt="Example slide in the Top 50 carousel"><figcaption>Your slide in it</figcaption></figure></div><div class="intro"><video src="/gtm-stack/cmo-video.mp4" poster="/gtm-stack/cmo-poster.jpg" controls playsinline preload="metadata" aria-label="A message from Danit about the 2026 growth stack post"></video>
+    h=`<div class="covers"><figure><img src="/gtm-stack/top50-cover.jpg" alt="Top 50 B2B Tech Marketing Shapers: 2026 Growth Stack Benchmark"><figcaption>The Top 50 carousel</figcaption></figure><figure><img src="/gtm-stack/email/top50-slide.jpg" alt="Example slide in the Top 50 carousel"><figcaption>Your slide in it</figcaption></figure></div><div class="intro"><div class="vwrap"><video src="/gtm-stack/cmo-video.mp4" poster="/gtm-stack/cmo-poster.jpg" controls playsinline preload="auto" onvolumechange="if(!this.muted){const b=this.nextElementSibling;if(b)b.remove()}" aria-label="A message from Danit about the 2026 growth stack post"></video><button type="button" class="unmute" hidden onclick="const v=this.previousElementSibling;v.muted=false;v.currentTime=0;v.play();this.remove()">🔊 Tap for sound</button></div>
     <div><div class="eyebrow">Growth Stack Report · 2026</div>
     <h1>Which stack <em>drove</em> your growth this year?</h1>
     <p class="lede">Share the tools that drove your growth this year and win your own slide in the CMO Club Top 50 B2B Tech Marketing Shapers carousel on LinkedIn.</p>
@@ -286,6 +290,7 @@ function show(){
   }
   persist();
   st.innerHTML=h;
+  startVideo();
   const cp=$("copy"); if(cp) cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(SHARE_URL)}catch(e){const t=document.createElement("textarea");t.value=SHARE_URL;document.body.append(t);t.select();document.execCommand("copy");t.remove()}cp.textContent="Link copied"});
   const inp=st.querySelector("#inp,input:not([type=file])");
   if(inp && s.t!=="many" && s.t!=="cut") inp.focus({preventScroll:true});
@@ -388,6 +393,19 @@ $("stage").addEventListener("keydown",e=>{
     t.dispatchEvent(new Event("input",{bubbles:true}));return;
   }if(e.key==="Enter"&&e.target.tagName==="TEXTAREA"&&!e.shiftKey){e.preventDefault();go()}});
 
+function startVideo(){
+  const v=document.querySelector(".vwrap video");if(!v)return;
+  const b=v.nextElementSibling;
+  const done=()=>{if(b&&b.isConnected)b.remove()};
+  v.addEventListener("playing",()=>{if(!v.muted)done()});
+  v.muted=false;
+  const p=v.play();
+  if(p&&p.catch)p.catch(()=>{
+    v.muted=true;if(b)b.hidden=false;v.play().catch(()=>{});
+    const on=e=>{if(e.target.closest("#next"))return;removeEventListener("pointerdown",on,true);if(!v.isConnected)return;v.muted=false;v.currentTime=0;v.play().catch(()=>{});done()};
+    addEventListener("pointerdown",on,true);
+  });
+}
 function render(){
   const n=A.name||"";
   $("s-name").textContent=n||"Your name";
@@ -409,7 +427,7 @@ function render(){
 }
 function fit(){const b=$("cardbox");if(b&&b.clientWidth)$("card").style.transform=`scale(${b.clientWidth/540})`}
 addEventListener("resize",fit);
-try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.A&&d.i>0&&d.i<STEPS.length-1){Object.assign(A,d.A);i=d.i}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.A&&Object.keys(d.A).length&&d.i>0&&d.i<STEPS.length-1){Object.assign(A,d.A);i=d.i}}catch(e){}
 show();render();
 </script>
 
