@@ -33,8 +33,13 @@ body{font:17px/1.55 var(--body);padding-inline:20px;padding-block:20px 48px}
 .club .word{font:800 18px/1 var(--display);letter-spacing:.04em;border:2px solid var(--fg);padding:9px 12px;border-radius:8px}
 .wrap{max-width:760px;margin:0 auto;display:grid;gap:32px}
 .host{max-width:760px}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:#0071E3;width:0;transition:width .3s}
+.bar{position:relative;height:4px;margin:8px 0 6px;border-radius:4px;overflow:visible;background:repeating-linear-gradient(90deg,#71717A 0 7px,#3F3F46 7px 10px)}
+.bar i{position:relative;display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#0071E3,#4DA3FF 75%,#FFD27A);box-shadow:0 0 10px rgba(77,163,255,.55);transition:width .7s ease}
+.bar i::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#FFE08A 34%,#FF9F1C 58%,rgba(255,120,0,0) 72%);box-shadow:0 0 14px 5px rgba(255,170,60,.65);animation:fuse-glow .12s infinite alternate}
+.bar i::before{content:"";position:absolute;right:0;top:50%;width:2px;height:2px;margin-top:-1px;border-radius:50%;background:#FFE08A;box-shadow:7px -9px 0 #FFD27A,-5px -11px 0 #FFB347,11px 2px 0 #FFE08A,-9px 7px 0 #FF9F1C,3px 10px 0 #FFD27A,13px -5px 0 #fff,-3px -14px 0 #FFE08A,9px 9px 0 #FFB347;animation:fuse-sparks .4s linear infinite}
+@keyframes fuse-glow{from{transform:scale(.85);opacity:.85}to{transform:scale(1.15);opacity:1}}
+@keyframes fuse-sparks{0%{transform:scale(.5) rotate(0);opacity:1}100%{transform:scale(1.7) rotate(70deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bar i::after,.bar i::before{animation:none}}
 .step-n{font:500 16px var(--mono);color:var(--muted);margin:16px 0 0;letter-spacing:.04em}
 .stage{min-height:420px;display:flex;flex-direction:column;justify-content:center;padding-block:28px}
 .eyebrow{font:600 16px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hot)}
