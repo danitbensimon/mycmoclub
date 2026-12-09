@@ -215,6 +215,10 @@ if(HOST_PHOTO){const h=document.getElementById("host-face");h.style.backgroundIm
 if(CLUB_LOGO){document.getElementById("club").innerHTML=`<a class="logo" href="https://www.mycmoclub.com" aria-label="The CMO Club home"><img src="${CLUB_LOGO}" alt="The CMO Club"></a>`}
 
 const CATS={
+ "Events & webinars":["Executive dinners","Field events","Trade shows","Own webinars","Partner webinars","Luma","Bizzabo","Goldcast","ON24","Zoom Webinars"],
+ "Email marketing":["Newsletter","Nurture campaigns","Product launch emails","HubSpot Marketing","Marketo","Customer.io","Mailchimp"],
+ "Organic LinkedIn & content":["Founder LinkedIn posts","Exec LinkedIn posts","Employee advocacy","Podcast","Community","SEO content","Case studies"],
+ "Partners & services":["SDR as a service","Marketing agency","Partner marketing","Referral program","Customer advocacy","Analyst relations"],
  "Data & enrichment":["Obert.io","Clay","Apollo","ZoomInfo","Cognism","Lusha","People Data Labs"],
  "Signals & intent":["Obert.io","Common Room","Warmly","RB2B","6sense","Trigify","UserGems","Unify"],
  "Sequencing & email":["Obert.io","Outreach","Salesloft","Nooks","Orum","Apollo Sequences","Amplemarket","Instantly","Smartlead","lemlist","Reply.io","HubSpot Sequences","Salesforce Sales Engagement","Klenty","Mixmax","Yesware","Woodpecker","Mailshake","Saleshandy","QuickMail","La Growth Machine","Clari Groove","Close"],
@@ -235,7 +239,7 @@ const STEPS=[
  {k:"li",t:"text",q:"Your LinkedIn profile URL",h:"Your answers here are saved, so you can switch to LinkedIn, copy your profile link and come back to this page.",ph:"linkedin.com/in/yourname"},
  {k:"stage",t:"one",q:"Company stage",o:["Bootstrapped","Seed","Series A","Series B","Series C+","Public / Enterprise"]},
  {k:"motion",t:"one",q:"Your GTM motion",o:["Sales-led","Product-led","Hybrid","Founder-led sales"]},
- {k:"stack",t:"many",q:"Which tools drove your growth in 2026?",h:"Tick the tools that paid back in pipeline, revenue or growth. This list becomes your slide."},
+ {k:"stack",t:"many",q:"Which tools and activities drove your growth in 2026?",h:"Tick the tools and the activities that paid back in pipeline, revenue or growth, from events and webinars to email and LinkedIn. This list becomes your slide."},
  {k:"wa",t:"wa"},
  {k:"channel",t:"one",q:"Which channel drove the most growth?",o:["Cold email","LinkedIn outbound","Signal-based outbound","Inbound / content","Events & webinars","Paid ads","Partners & referrals","Warm intros / community"],other:true},
  {k:"mtg",t:"one",q:"How many meetings a month do the tools you ticked bring in?",o:["Under 10","10 to 25","25 to 50","50 to 100","100+"]},
@@ -297,7 +301,7 @@ function show(){
       h+=`<div class="opts">${s.o.map(o=>opt("radio",s.k,o,v===o)).join("")}${s.other?opt("radio",s.k,"Other",isOth):""}</div>`;
       if(s.other) h+=`<input type="text" id="oth" placeholder="Type your channel" style="margin-top:12px;max-width:560px" value="${isOth?esc(v):""}" ${isOth?"":"hidden"}>`;
     }
-    if(s.t==="many") h+=`<div class="tbar"><input type="text" id="tsearch" placeholder="Search a tool" autocomplete="off"><div class="tadd"><input type="text" id="tadd" placeholder="Not on the list? Type it and press Add" autocomplete="off"><button type="button" class="btn" id="taddbtn">Add</button></div><div class="opts chips" id="tmine">${othList().map(t=>`<button type="button" class="mine" data-t="${esc(t)}">${esc(t)} ✕</button>`).join("")}</div></div>`;
+    if(s.t==="many") h+=`<div class="tbar"><input type="text" id="tsearch" placeholder="Search a tool or activity" autocomplete="off"><div class="tadd"><input type="text" id="tadd" placeholder="Not on the list? Type it and press Add" autocomplete="off"><button type="button" class="btn" id="taddbtn">Add</button></div><div class="opts chips" id="tmine">${othList().map(t=>`<button type="button" class="mine" data-t="${esc(t)}">${esc(t)} ✕</button>`).join("")}</div></div>`;
     if(s.t==="many") h+=Object.entries(CATS).map(([c,ts])=>`<div class="group"><h3>${esc(c)}</h3><div class="opts chips">${ts.map(t=>opt("checkbox",s.k,t,(v||[]).includes(t))).join("")}</div></div>`).join("");
     if(s.t==="meet") h=`<div class="bio"><img src="/gtm-stack/danit.jpg" alt="Danit Ben Simon" width="96" height="96"><div><p class="bio-lead">I'm Danit, founder of The CMO Club, and after <b>8 years</b> running demand gen and ABM at B2B startups like Vendict, Walnut.io and K2view, I'm collecting what works for marketing leaders in 2026.</p></div></div><h2 class="q">${esc(s.q)}</h2><p class="hint">${esc(s.h)}</p><div class="opts">${s.o.map(o=>opt("radio",s.k,o,v===o)).join("")}</div>`;
     if(s.t==="wa") h=`<div class="eyebrow">CMO Club community</div><h2 class="q">Not in our WhatsApp community yet?</h2><p class="hint">This is the time to join. Then come back to finish your stack.</p><p style="margin:8px 0 0"><a class="btn primary" style="display:inline-block;text-decoration:none" href="https://chat.whatsapp.com/DHpwlI67VeiFbwKsjgWK7s?mode=gi_t" target="_blank" rel="noopener">Join CMO Club on WhatsApp</a></p>`;
