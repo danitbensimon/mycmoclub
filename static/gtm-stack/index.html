@@ -79,10 +79,14 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.opt input:focus
 .bio-list{margin:0;padding-left:20px;font-size:17px;color:#E4E4E7}
 .bio-list li{margin:4px 0}
 @media (max-width:520px){.bio{flex-direction:column}}
-.meetq h2.q{font-size:20px;margin-bottom:6px}
-.meetq .hint{margin-bottom:12px}
-.meetq .opts{max-width:380px;gap:8px}
-.meetq .opt span{font-size:16px;padding:9px 14px}
+.meetend{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 0 48px}
+.msub{font-size:19px;padding:18px 44px}
+#merr{margin:0;text-align:center}
+.mbio{border-bottom:0;border-top:1px solid var(--line);padding:24px 0 0;margin:0}
+.mbio img{width:72px;height:72px}
+.mbio .bio-lead{font-size:16px}
+.mbook{margin:0;font-size:16px;color:var(--fg)}
+.linkbtn{background:none;border:0;padding:0;color:#7DB4FF;text-decoration:underline;font:600 16px var(--body);cursor:pointer}
 .share{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
 .consent .opt span{display:flex;gap:14px;align-items:flex-start}
 .consent .opt span::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border:2px solid #A1A1AA;border-radius:6px}
@@ -275,8 +279,8 @@ function show(){
   st.classList.remove("fade");void st.offsetWidth;st.classList.add("fade");
   $("preview").hidden=s.k!=="done";setTimeout(()=>{render()},0);
   $("back").hidden=i===0||s.k==="done";
-  $("next").hidden=s.k==="done";
-  $("kbd").hidden=s.t==="long"||s.t==="many"||s.t==="cut"||s.t==="multi"||s.t==="consent"||s.k==="done";
+  $("next").hidden=s.k==="done"||s.k==="meet";
+  $("kbd").hidden=s.k==="meet"||s.t==="long"||s.t==="many"||s.t==="cut"||s.t==="multi"||s.t==="consent"||s.k==="done";
   $("next").textContent=s.k==="intro"?"Start":(isSubmit(s)?"Submit my stack":s.k==="wa"?"Continue":"Next");
   const total=STEPS.filter(x=>x.q&&visible(x)).length, n=STEPS.slice(0,i+1).filter(x=>x.q&&visible(x)).length;
   $("bar").style.width=(n/total*100)+"%";
@@ -307,7 +311,7 @@ function show(){
     }
     if(s.t==="many") h+=`<div class="tbar"><input type="text" id="tsearch" placeholder="Search a tool or activity" autocomplete="off"><div class="tadd"><input type="text" id="tadd" placeholder="Not on the list? Type it and press Add" autocomplete="off"><button type="button" class="btn" id="taddbtn">Add</button></div><div class="opts chips" id="tmine">${othList().map(t=>`<button type="button" class="mine" data-t="${esc(t)}">${esc(t)} ✕</button>`).join("")}</div></div>`;
     if(s.t==="many") h+=Object.entries(CATS).map(([c,ts])=>`<div class="group"><h3>${esc(c)}</h3><div class="opts chips">${ts.map(t=>opt("checkbox",s.k,t,(v||[]).includes(t))).join("")}</div></div>`).join("");
-    if(s.t==="meet") h=`<div class="bio"><img src="/gtm-stack/danit.jpg" alt="Danit Ben Simon" width="96" height="96"><div><p class="bio-lead">I'm Danit, founder of The CMO Club, and after <b>8 years</b> running demand gen and ABM at B2B startups like Vendict, Walnut.io and K2view, I'm collecting what works for marketing leaders in 2026.</p></div></div><div class="meetq"><h2 class="q">${esc(s.q)}</h2><p class="hint">${esc(s.h)}</p><div class="opts">${s.o.map(o=>opt("radio",s.k,o,v===o)).join("")}</div></div>`;
+    if(s.t==="meet") h=`<div class="meetend"><button type="button" class="btn primary msub" id="msubmit">Submit my stack</button><p class="hint" id="merr"></p></div><div class="bio mbio"><img src="/gtm-stack/danit.jpg" alt="Danit Ben Simon" width="72" height="72"><div><p class="bio-lead">I'm Danit, founder of The CMO Club, and after <b>8 years</b> running demand gen and ABM at B2B startups like Vendict, Walnut.io and K2view, I'm collecting what works for marketing leaders in 2026.</p><p class="mbook">${esc(s.q)} <button type="button" class="linkbtn" id="mbook">Book a meeting with me</button></p></div></div>`;
     if(s.t==="wa") h=`<div class="eyebrow">CMO Club community</div><h2 class="q">Not in our WhatsApp community yet?</h2><p class="hint">This is the time to join. Then come back to finish your stack.</p><p style="margin:8px 0 0"><a class="btn primary" style="display:inline-block;text-decoration:none" href="https://chat.whatsapp.com/DHpwlI67VeiFbwKsjgWK7s?mode=gi_t" target="_blank" rel="noopener">Join CMO Club on WhatsApp</a></p>`;
     if(s.t==="consent") h+=`<div class="opts consent">${opt("checkbox",s.k,s.o,!!v)}</div>`;
     if(s.t==="multi") h+=`<div class="opts">${s.o.map(o=>opt("checkbox",s.k,o,(v||[]).includes(o))).join("")}</div>`;
@@ -326,7 +330,9 @@ function show(){
   const file=$("file");
   if(file) file.addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photo=r.result;$("ph").style.backgroundImage=`url(${photo})`;render()};r.readAsDataURL(f)});
   if(s.t==="photo") st.querySelectorAll("input[name=photoSrc]").forEach(x=>x.addEventListener("change",()=>{A.photo=x.value;$("up").hidden=x.value!=="Upload a photo";$("liok").hidden=x.value==="Upload a photo";if(x.value!=="Upload a photo"){photo="";render()}}));
-  if(s.t==="meet") st.querySelectorAll("input[type=radio]").forEach(x=>x.addEventListener("change",()=>{save();$("next").textContent=isSubmit(s)?"Submit my stack":"Next"}));
+  if(s.t==="meet"){const ms=$("msubmit"),mb=$("mbook");
+    ms.addEventListener("click",async()=>{A.meet="Not now";persist();ms.disabled=true;ms.textContent="Sending...";await go();if(STEPS[i].k==="meet"){ms.disabled=false;ms.textContent="Submit my stack"}});
+    mb.addEventListener("click",()=>{A.meet="Yes, I want to book a meeting";persist();go()});}
   if(s.t==="one") st.querySelectorAll("input[type=radio]").forEach(x=>x.addEventListener("change",()=>{
     const oth=$("oth");
     if(x.value==="Other"&&oth){oth.hidden=false;oth.focus();return}
@@ -391,7 +397,7 @@ async function go(){
     if(sending)return;sending=true;const b=$("next");b.disabled=true;b.textContent="Sending...";
     const ok=await sendHS();sending=false;b.disabled=false;
     if(ok)try{localStorage.removeItem(KEY)}catch(e){}
-    if(!ok){b.textContent="Submit my stack";const h=$("stage").querySelector(".hint");if(h){h.textContent="Something went wrong sending your answers. Please try again in a moment.";h.style.color="var(--hot)"}return}
+    if(!ok){b.textContent="Submit my stack";const h=$("merr")||$("stage").querySelector(".hint");if(h){h.textContent="Something went wrong sending your answers. Please try again in a moment.";h.style.color="var(--hot)"}return}
   }
   if(i<STEPS.length-1){do{i++}while(i<STEPS.length-1&&!visible(STEPS[i]));show()}
 }
