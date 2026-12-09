@@ -248,7 +248,7 @@ const STEPS=[
  {k:"aitype",t:"multi",q:"What does AI SDR mean for you?",h:"Tick the ones that count as AI SDR in your team.",o:["Cold emails","LinkedIn messages and connection requests","Phone calls (AI voice agent)","We don't use an AI SDR"]},
  {k:"ai",t:"one",q:"Did your AI SDR (emails, LinkedIn or calls) book real meetings for you?",o:["Yes, it's core to our pipeline","Some, alongside humans","Tried it and churned","Haven't tried"]},
  {k:"next",t:"text",q:"Which tool are you adding in 2027?",ph:"Tool name"},
- {k:"quote",t:"long",q:"Your quote on the slide",h:"Finish the sentence below. It will be published on your slide exactly as you write it (max 140 characters).",ph:"boring: good data, 1 channel, fast follow-up",max:140},
+ {k:"quote",t:"long",q:"Your quote on the slide",h:"Write 1 line in your own words about what drove your growth in 2026. It will be published on your slide exactly as you write it (max 140 characters).",ph:"Good data, 1 channel and fast follow-up beat any new tool.",max:140},
  {k:"consent",t:"consent",q:"Can we feature you in the carousel?",h:"Tick to approve.",o:"I approve using my LinkedIn profile photo, name, title, company and quote on my slide, and tagging me in the post."},
  {k:"meet",t:"meet",q:"Want to work with me?",h:"Book a meeting with me and we'll see how I can help your growth.",o:["Yes, I want to book a meeting","Not now"]},
  {k:"saas",t:"one",q:"Are you a B2B SaaS platform?",o:["Yes","No"]},
@@ -333,17 +333,7 @@ function show(){
 const KEY="cmo-growth-stack-2026";
 const STEM="The stack that moved revenue in 2026 was";
 function fullQuote(raw){
-  let q=String(raw||"").trim().replace(/^(…|\.{2,})\s*/,"");
-  const low=q.toLowerCase(), st=STEM.toLowerCase();
-  if(low.startsWith(st)) q=q.slice(STEM.length).trim();
-  else if(low.startsWith("was ")) q=q.slice(4).trim();
-  q=q.replace(/^[:,\-\s]+/,"");
-  if(!q) return STEM;
-  const first=q.split(/[\s,.:;!?]/)[0];
-  const isTool=ALL.some(t=>t.split(" ")[0]===first);
-  const isAcronym=first.length>1&&first===first.toUpperCase();
-  if(!isTool&&!isAcronym&&first!=="I") q=q[0].toLowerCase()+q.slice(1);
-  return STEM+" "+q;
+  return String(raw||"").trim();
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({A,i}))}catch(e){}}
 function save(){
