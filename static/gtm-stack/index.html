@@ -272,7 +272,7 @@ const wantsMeet=()=>(A.meet||"").startsWith("Yes");
 const isSaas=()=>A.saas==="Yes";
 const BOOK_URL="https://meetings-eu1.hubspot.com/dben-simon";
 // Who lands on the calendar after submitting: true = everyone who says yes, false = only B2B SaaS with budget above $10K
-const BOOK_ALL_YES=false;
+const BOOK_ALL_YES=true;
 const goesToBook=()=>wantsMeet()&&(BOOK_ALL_YES||(isSaas()&&(A.budget||"").startsWith("Above")));
 function bookUrl(){const p=(A.name||"").trim().split(/\s+/),f=p.shift()||"",l=p.join(" "),q=new URLSearchParams();if(f)q.set("firstName",f);if(l)q.set("lastName",l);if(A.email)q.set("email",A.email);const t=q.toString();return t?`${BOOK_URL}?${t}`:BOOK_URL}
 const visible=x=>(x.k==="hgwhat"||x.k==="hgwho")?A.hg==="Yes":x.k==="saas"?wantsMeet():x.k==="budget"?(wantsMeet()&&isSaas()):true;
